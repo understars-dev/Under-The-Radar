@@ -13,6 +13,8 @@
   <div class="glow glow-one"></div><div class="glow glow-two"></div>
   <header class="topbar"><a class="brand" href="/"><span class="brand-mark">↘</span>UNDER<br>THE RADAR</a><div class="top-note"><span></span>LIVE STEAM DATA</div></header>
   <main>
+    <nav class="tabs" aria-label="Разделы"><button class="tab" data-tab="discover">ПОИСК ИГР</button><button class="tab is-active" data-tab="favorites">ЛЮБИМЫЕ ИГРЫ</button></nav>
+    <div id="discover-tab" hidden>
     <section class="hero">
       <p class="eyebrow">ПОИСК СКРЫТЫХ ЖЕМЧУЖИН</p>
     </section>
@@ -35,11 +37,15 @@
     <section id="results" class="results" aria-live="polite">
       <div class="empty-state"><div class="radar-icon">◎</div><h3>Ваша следующая находка ждёт</h3><p>Укажите жанр или оставьте «indie», чтобы начать поиск по Steam.</p></div>
     </section>
+    </div>
+    <section id="favorites-tab" class="favorites-tab">
+      <div class="results-head favorites-heading"><div><p class="eyebrow">MY FAVOURITE GAMES</p></div><div class="favorites-actions"><label class="title-toggle"><input id="show-game-titles" type="checkbox" checked><span>Показывать названия</span></label><p class="results-meta">Нажмите на ячейку, чтобы выбрать игру</p><button id="download-collage" class="collage-button">СКАЧАТЬ ↓</button></div></div>
+      <div id="favorites-grid" class="favorites-grid"></div>
+    </section>
   </main>
   <footer><span>UNDER THE RADAR / STEAM DISCOVERY TOOL</span><span>Данные отзывов предоставлены Steam</span></footer>
   <template id="game-template"><article class="game-card"><a class="cover-link" target="_blank" rel="noreferrer"><img class="cover" alt=""><span class="external">↗</span></a><div class="game-info"><div class="game-top"><h3></h3><span class="price"></span></div><div class="stats"><span class="rating">★ <b></b> положительных</span><span class="reviews-count"></span></div><div class="card-bottom"><span class="release"></span><a class="steam-link" target="_blank" rel="noreferrer">ОТКРЫТЬ В STEAM →</a></div></div></article></template>
+  <div id="favorite-modal" class="favorite-modal" hidden><div class="favorite-dialog"><button id="favorite-close" class="favorite-close">×</button><p class="eyebrow">ДОБАВИТЬ В РАДАР</p><h2>Найдите игру</h2><input id="favorite-query" class="favorite-search" type="search" placeholder="Введите название игры…"><div id="favorite-results" class="favorite-results"></div></div></div>
   <script src="app.js"></script>
 </body>
 </html>
-
-
