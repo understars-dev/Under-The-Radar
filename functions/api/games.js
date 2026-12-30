@@ -1,8 +1,4 @@
-function numberParam(params, name, fallback, min, max) {
-  const value = Number(params.get(name));
-  if (!Number.isFinite(value)) return fallback;
-  return Math.min(max, Math.max(min, value));
-}
+import { readGameFilters } from '../../src/game-filters.js';
 
 export async function onRequestGet({ request, env }) {
   if (!env.DB) {
@@ -10,14 +6,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   const params = new URL(request.url).searchParams;
-  const title = (params.get('q') || '').trim();
-  const genre = (params.get('genre') || '').trim();
-  const minReviews = numberParam(params, 'min', 0, 0, 100000000);
-  const maxReviews = numberParam(params, 'max', 3000, minReviews, 100000000);
-  const minPositive = numberParam(params, 'positive', 0, 0, 100);
-  const maxPositive = numberParam(params, 'positiveMax', 100, minPositive, 100);
-  const releaseFrom = params.get('releaseFrom') || '';
-  const releaseTo = params.get('releaseTo') || '9999-12-31';
+  const { title, genre, minReviews, maxReviews, minPositive, maxPositive, releaseFrom, releaseTo } = readGameFilters(params);
 
   const where = `
     total_reviews IS NOT NULL
